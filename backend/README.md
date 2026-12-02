@@ -72,6 +72,10 @@ gcloud projects add-iam-policy-binding $PROJECT --member=serviceAccount:$SA --ro
 gcloud builds submit --config backend/cloudbuild.yaml --substitutions=_REGION=$REGION,_MARKET_BUCKET=$BUCKET .
 ```
 
+**Test mode** (until the app sends Firebase tokens): add the substitutions
+`_ENV=dev,_REQUIRE_AUTH=false,_MAX_INSTANCES=1,_QUESTION_LIMIT=50`. Anyone with the
+URL can then use the service, so keep the instance and question caps low.
+
 Firebase: add the project to Firebase, enable **Anonymous** sign-in, register
 the Android app (`applicationId` in `app/android/app/build.gradle.kts`), and
 enable **App Check with Play Integrity**.
