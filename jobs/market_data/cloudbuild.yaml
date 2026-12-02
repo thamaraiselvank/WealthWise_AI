@@ -1,0 +1,19 @@
+# Builds and pushes the market-data job image (the Cloud Run job itself is
+# created once in the console or with `gcloud run jobs create`, see README).
+# Run from the REPO ROOT:
+#   gcloud builds submit --config jobs/market_data/cloudbuild.yaml .
+substitutions:
+  _REGION: asia-south1
+  _REPO: wealthwise
+  _IMAGE: market-job
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:latest",
+           "jobs/market_data"]
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:latest
+
+options:
+  logging: CLOUD_LOGGING_ONLY

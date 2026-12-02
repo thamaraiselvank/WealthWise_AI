@@ -42,3 +42,7 @@ steps:
 
 images:
   - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID
+
+# Needed when a trigger runs the build as its own service account.
+options:
+  logging: CLOUD_LOGGING_ONLY
